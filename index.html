@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProjectForge — Developer Growth Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM Sans:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('landing')">
+    <div class="logo-icon">⚡</div>
+    ProjectForge
+  </a>
+
+  <div class="nav-menu" id="navMenu">
+    <a class="nav-link" onclick="showPage('explore')">Explore</a>
+    <a class="nav-link" onclick="showPage('leaderboard')">Leaderboard</a>
+  </div>
+
+  <div class="nav-actions" id="navActions">
+    <button class="btn btn-ghost btn-sm" onclick="showPage('login')" id="loginBtn">Login</button>
+    <button class="btn btn-primary btn-sm" onclick="showPage('register')" id="registerBtn">Join Free</button>
+    <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ===== LANDING PAGE ===== -->
+<div class="page active" id="page-landing">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-badge fade-in">
+      <span class="dot"></span>
+      Nuriddinov Otabek - ProjectForge
+    </div>
+    <h1 class="fade-in fade-in-delay-1">
+      Build. Show. <span class="highlight">Level Up.</span>
+    </h1>
+    <p class="fade-in fade-in-delay-2">
+      Junior dasturchilar uchun loyihalarni namoyish qilish, AI va mentorlardan feedback olish va professional darajaga chiqish platformasi.
+    </p>
+    <div class="hero-actions fade-in fade-in-delay-3">
+      <button class="btn btn-primary btn-lg" onclick="showPage('register')">
+        🚀 Boshlash — Bepul
+      </button>
+      <button class="btn btn-ghost btn-lg" onclick="showPage('explore')">
+        Loyihalarni ko'rish
+      </button>
+    </div>
+    <div class="hero-stats fade-in fade-in-delay-4">
+      <div class="hero-stat">
+        <span class="num">2.4k</span>
+        <span class="label">Dasturchi</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">890</span>
+        <span class="label">Loyiha</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">340</span>
+        <span class="label">Mentor</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="glow-line"></div>
+
+  <section class="section">
+    <div class="section-header">
+      <span class="section-tag">Qanday ishlaydi</span>
+      <h2 class="section-title">Rivojlanishingiz uchun<br>mukammal ekotizim</h2>
+      <p class="section-sub">Loyihangizni yuklang, feedback oling, ball to'plang va professional darajaga chiqing.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-in">
+        <div class="feature-icon purple">🤖</div>
+        <h3 class="feature-title">AI Feedback</h3>
+        <p class="feature-desc">Loyihangizni yuklash bilanoq AI avtomatik tahlil qiladi va konkret tavsiyalar beradi: README, UI, kod sifati va h.k.</p>
+      </div>
+      <div class="feature-card fade-in fade-in-delay-1">
+        <div class="feature-icon teal">👨‍💻</div>
+        <h3 class="feature-title">Mentor Review</h3>
+        <p class="feature-desc">Tajribali mentorlar loyihangizni 4 mezon bo'yicha baholaydi va professional fikr-mulohaza bildiradi.</p>
+      </div>
+      <div class="feature-card fade-in fade-in-delay-2">
+        <div class="feature-icon yellow">⭐</div>
+        <h3 class="feature-title">Ball & Level Tizimi</h3>
+        <p class="feature-desc">Har bir faollik uchun ball to'plang. Beginner'dan Senior darajaga o'ting va leaderboard'da yuqori o'rinlarga chiqing.</p>
+      </div>
+      <div class="feature-card fade-in fade-in-delay-3">
+        <div class="feature-icon red">🎨</div>
+        <h3 class="feature-title">Ommaviy Portfolio</h3>
+        <p class="feature-desc">Barcha loyihalaringiz avtomatik ravishda chiroyli portfolio'ga aylanadi. HR va mijozlarga ulashing.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-line"></div>
+
+  <section class="section" style="text-align:center; padding-bottom: 5rem;">
+    <span class="section-tag">Level Tizimi</span>
+    <h2 class="section-title">Qayerdan boshlaysiz?</h2>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:1.5rem;">
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem 1.5rem; text-align:center; min-width:140px;">
+        <div style="font-size:1.5rem; margin-bottom:6px;">🌱</div>
+        <div style="font-family:'DM Sans',sans-serif; font-weight:700; margin-bottom:4px;">Beginner</div>
+        <div style="font-family:'Space Mono',monospace; font-size:0.7rem; color:var(--text2);">0 – 200 ball</div>
+      </div>
+      <div style="background:var(--surface); border:1px solid rgba(0,212,170,0.3); border-radius:var(--radius); padding:1.25rem 1.5rem; text-align:center; min-width:140px;">
+        <div style="font-size:1.5rem; margin-bottom:6px;">⚡</div>
+        <div style="font-family:'DM Sans',sans-serif; font-weight:700; margin-bottom:4px; color:var(--accent2);">Junior</div>
+        <div style="font-family:'Space Mono',monospace; font-size:0.7rem; color:var(--text2);">200 – 500 ball</div>
+      </div>
+      <div style="background:var(--surface); border:1px solid rgba(124,92,252,0.3); border-radius:var(--radius); padding:1.25rem 1.5rem; text-align:center; min-width:140px;">
+        <div style="font-size:1.5rem; margin-bottom:6px;">🔥</div>
+        <div style="font-family:'DM Sans',sans-serif; font-weight:700; margin-bottom:4px; color:var(--accent);">Middle</div>
+        <div style="font-family:'Space Mono',monospace; font-size:0.7rem; color:var(--text2);">500 – 1000 ball</div>
+      </div>
+      <div style="background:var(--surface); border:1px solid rgba(255,217,61,0.3); border-radius:var(--radius); padding:1.25rem 1.5rem; text-align:center; min-width:140px;">
+        <div style="font-size:1.5rem; margin-bottom:6px;">👑</div>
+        <div style="font-family:'DM Sans',sans-serif; font-weight:700; margin-bottom:4px; color:var(--accent4);">Senior</div>
+        <div style="font-family:'Space Mono',monospace; font-size:0.7rem; color:var(--text2);">1000+ ball</div>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-lg" style="margin-top:2rem;" onclick="showPage('register')">
+      Hoziroq boshlang →
+    </button>
+  </section>
+</div>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div class="page" id="page-login">
+  <div class="auth-container">
+    <div class="auth-card fade-in">
+      <div class="auth-logo">
+        <div class="logo-icon">⚡</div>
+        <span>ProjectForge</span>
+      </div>
+      <h2 class="auth-title">Xush kelibsiz!</h2>
+      <p class="auth-sub">Hisobingizga kiring va loyihalaringizni boshqaring.</p>
+
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" placeholder="siz@example.com" id="loginEmail">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Parol</label>
+        <input type="password" class="form-input" placeholder="••••••••" id="loginPassword">
+      </div>
+
+      <button class="btn btn-primary btn-full" style="margin-top:0.5rem;" onclick="doLogin()">
+        Kirish
+      </button>
+
+      <div class="divider">yoki</div>
+
+      <button class="btn btn-ghost btn-full" onclick="demoLogin('student')">
+        🎓 Demo: Student sifatida kirish
+      </button>
+      <button class="btn btn-ghost btn-full" style="margin-top:8px;" onclick="demoLogin('mentor')">
+        👨‍💻 Demo: Mentor sifatida kirish
+      </button>
+
+      <p class="auth-footer">
+        Hisobingiz yo'qmi? <a onclick="showPage('register')">Ro'yxatdan o'ting</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGISTER PAGE ===== -->
+<div class="page" id="page-register">
+  <div class="auth-container">
+    <div class="auth-card fade-in">
+      <div class="auth-logo">
+        <div class="logo-icon">⚡</div>
+        <span>ProjectForge</span>
+      </div>
+      <h2 class="auth-title">Qo'shiling!</h2>
+      <p class="auth-sub">Bepul ro'yxatdan o'ting va rivojlanishni boshlang.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Ism</label>
+          <input type="text" class="form-input" placeholder="Ali">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Familiya</label>
+          <input type="text" class="form-input" placeholder="Valiyev">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" placeholder="siz@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Parol</label>
+        <input type="password" class="form-input" placeholder="Min 8 ta belgi">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Rolni tanlang</label>
+        <div class="role-select">
+          <div class="role-option selected" id="role-student" onclick="selectRole('student')">
+            <span class="role-emoji">🎓</span>
+            <span class="role-name">Student</span>
+          </div>
+          <div class="role-option" id="role-mentor" onclick="selectRole('mentor')">
+            <span class="role-emoji">👨‍💻</span>
+            <span class="role-name">Mentor</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-accent2 btn-full" onclick="doRegister()">
+        Ro'yxatdan o'tish →
+      </button>
+
+      <p class="auth-footer">
+        Hisobingiz bormi? <a onclick="showPage('login')">Kiring</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EXPLORE PAGE ===== -->
+<div class="page" id="page-explore">
+  <div style="padding: 1.5rem 1.25rem; padding-top: 1.5rem;">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Loyihalar 🗂️</h1>
+        <p class="page-sub">Hammaning loyihalarini ko'ring va ilhom oling</p>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="loginRequired('upload')">+ Loyiha yuklash</button>
+    </div>
+
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Loyiha yoki texnologiya qidiring...">
+    </div>
+
+    <div class="tabs">
+      <button class="tab active">Hammasi</button>
+      <button class="tab" onclick="this.closest('.tabs').querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Yangi</button>
+      <button class="tab" onclick="this.closest('.tabs').querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Trending</button>
+      <button class="tab" onclick="this.closest('.tabs').querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Top Rated</button>
+    </div>
+
+    <div class="projects-grid" id="exploreProjects"></div>
+  </div>
+</div>
+
+<!-- ===== LEADERBOARD PAGE ===== -->
+<div class="page" id="page-leaderboard">
+  <div style="padding: 1.5rem 1.25rem;">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Leaderboard 🏆</h1>
+        <p class="page-sub">Eng faol dasturchilar</p>
+      </div>
+      <span class="badge badge-purple">Haftalik</span>
+    </div>
+
+    <div class="leaderboard-list" id="leaderboardList"></div>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD PAGES (requires login) ===== -->
+<div class="page" id="page-dashboard">
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-user">
+      <div class="avatar avatar-purple" id="sidebarAvatar">A</div>
+      <div class="sidebar-user-info">
+        <div class="name" id="sidebarName">Ali Valiyev</div>
+        <div class="level" id="sidebarLevel">⚡ Junior · 320 ball</div>
+      </div>
+    </div>
+
+    <ul class="sidebar-nav">
+      <li class="sidebar-item">
+        <button class="sidebar-link active" onclick="showDash('home')">
+          <span class="sidebar-icon">🏠</span> Dashboard
+        </button>
+      </li>
+      <li class="sidebar-item">
+        <button class="sidebar-link" onclick="showDash('myprojects')">
+          <span class="sidebar-icon">📁</span> Loyihalarim
+        </button>
+      </li>
+      <li class="sidebar-item">
+        <button class="sidebar-link" onclick="showDash('upload')">
+          <span class="sidebar-icon">⬆️</span> Loyiha Yuklash
+        </button>
+      </li>
+      <li class="sidebar-item">
+        <button class="sidebar-link" onclick="showDash('explore-dash')">
+          <span class="sidebar-icon">🌐</span> Explore
+        </button>
+      </li>
+
+      <div class="sidebar-section">Hamjamiyat</div>
+
+      <li class="sidebar-item">
+        <button class="sidebar-link" onclick="showDash('leaderboard-dash')">
+          <span class="sidebar-icon">🏆</span> Leaderboard
+        </button>
+      </li>
+
+      <div class="sidebar-section" id="mentorSection" style="display:none;">Mentor</div>
+
+      <li class="sidebar-item" id="reviewMenuItem" style="display:none;">
+        <button class="sidebar-link" onclick="showDash('review')">
+          <span class="sidebar-icon">⭐</span> Loyihalarni Baholash
+        </button>
+      </li>
+
+      <div class="sidebar-section">Profil</div>
+
+      <li class="sidebar-item">
+        <button class="sidebar-link" onclick="showDash('profile')">
+          <span class="sidebar-icon">👤</span> Profilim
+        </button>
+      </li>
+      <li class="sidebar-item">
+        <button class="sidebar-link" onclick="logout()">
+          <span class="sidebar-icon">🚪</span> Chiqish
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <!-- HOME DASH -->
+    <div id="dash-home" class="dash-section">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title fade-in" id="dashGreeting">Salom, Ali! 👋</h1>
+          <p class="page-sub fade-in">Bugun ham loyiha yuklaydimi?</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="showDash('upload')">+ Loyiha</button>
+      </div>
+
+      <div class="level-card fade-in">
+        <div class="level-header">
+          <div>
+            <div class="level-name" id="levelName">⚡ Junior</div>
+            <div class="level-points" id="levelPoints">320 / 500 ball</div>
+          </div>
+          <span class="level-badge" id="levelBadge">LEVEL 2</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 64%"></div>
+        </div>
+        <div class="progress-labels">
+          <span id="prevLevel">200</span>
+          <span id="nextLevelPoints">Senior'ga 180 ball qoldi</span>
+          <span id="nextLevel">500</span>
+        </div>
+      </div>
+
+      <div class="stats-row fade-in">
+        <div class="stat-card purple">
+          <div class="stat-label">🎯 Jami Ball</div>
+          <div class="stat-value purple" id="totalPoints">320</div>
+          <div class="stat-change">+70 bu hafta</div>
+        </div>
+        <div class="stat-card teal">
+          <div class="stat-label">📁 Loyihalar</div>
+          <div class="stat-value teal" id="totalProjects">4</div>
+          <div class="stat-change">+1 bu oy</div>
+        </div>
+        <div class="stat-card yellow">
+          <div class="stat-label">⭐ O'rtacha Reyting</div>
+          <div class="stat-value yellow">7.8</div>
+          <div class="stat-change">↑ 0.4</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-label">🏅 Rank</div>
+          <div class="stat-value red">#12</div>
+          <div class="stat-change">↑ 3 ta</div>
+        </div>
+      </div>
+
+      <h2 style="font-family:'DM Sans',sans-serif; font-weight:700; font-size:1.1rem; margin-bottom:1rem;">
+        So'nggi faollik
+      </h2>
+
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;">
+        <div style="display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid var(--border);">
+          <span style="font-size:1.1rem;">⬆️</span>
+          <div style="flex:1;">
+            <div style="font-size:0.875rem; font-weight:500;">Loyiha yuklandi</div>
+            <div style="font-size:0.75rem; color:var(--text2);">TaskFlow App · 2 soat oldin</div>
+          </div>
+          <span style="font-family:'Space Mono',monospace; font-size:0.8rem; color:var(--accent2);">+50 ball</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid var(--border);">
+          <span style="font-size:1.1rem;">⭐</span>
+          <div style="flex:1;">
+            <div style="font-size:0.875rem; font-weight:500;">Feedback olindi</div>
+            <div style="font-size:0.75rem; color:var(--text2);">Portfolio Site · 1 kun oldin</div>
+          </div>
+          <span style="font-family:'Space Mono',monospace; font-size:0.8rem; color:var(--accent2);">+20 ball</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; padding:12px 14px;">
+          <span style="font-size:1.1rem;">💬</span>
+          <div style="flex:1;">
+            <div style="font-size:0.875rem; font-weight:500;">Komment yozildi</div>
+            <div style="font-size:0.75rem; color:var(--text2);">Boshqa loyihaga · 2 kun oldin</div>
+          </div>
+          <span style="font-family:'Space Mono',monospace; font-size:0.8rem; color:var(--accent2);">+5 ball</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY PROJECTS -->
+    <div id="dash-myprojects" class="dash-section" style="display:none;">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Loyihalarim 📁</h1>
+          <p class="page-sub">Barcha yuklangan loyihalaringiz</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="showDash('upload')">+ Yangi</button>
+      </div>
+      <div class="projects-grid" id="myProjectsList"></div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div id="dash-upload" class="dash-section" style="display:none;">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Loyiha Yuklash ⬆️</h1>
+          <p class="page-sub">Loyihangizni namoyish qiling va feedback oling</p>
+        </div>
+      </div>
+
+      <div class="upload-form">
+        <div class="upload-section">
+          <div class="upload-section-title">📝 Asosiy ma'lumotlar</div>
+          <div class="upload-section-sub">Loyihangiz haqida qisqacha ma'lumot bering</div>
+
+          <div class="form-group">
+            <label class="form-label">Loyiha nomi *</label>
+            <input type="text" class="form-input" placeholder="Masalan: TaskFlow — vazifa boshqarish ilovasi" id="projName">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Qisqa tavsif *</label>
+            <input type="text" class="form-input" placeholder="1-2 jumla bilan tushuntiring" id="projShortDesc">
+          </div>
+          <div class="form-group">
+            <label class="form-label">To'liq tavsif</label>
+            <textarea class="form-input" placeholder="Loyihangizning maqsadi, muammosi, yechimi..." id="projFullDesc"></textarea>
+          </div>
+        </div>
+
+        <div class="upload-section">
+          <div class="upload-section-title">🛠️ Texnologiyalar</div>
+          <div class="upload-section-sub">Ishlatilgan texnologiya va kutubxonalar</div>
+
+          <div class="tech-tags-input" id="techTagsContainer" onclick="document.getElementById('techInput').focus()">
+            <span class="tech-tag">React <button onclick="removeTech(this)">×</button></span>
+            <span class="tech-tag">Node.js <button onclick="removeTech(this)">×</button></span>
+            <input type="text" id="techInput" style="border:none; background:none; outline:none; color:var(--text); font-size:0.8rem; min-width:80px; font-family:'DM Sans',sans-serif;" placeholder="Qo'shish..." onkeydown="addTech(event)">
+          </div>
+          <div style="font-size:0.72rem; color:var(--text3); margin-top:6px;">Enter bosganda qo'shiladi</div>
+        </div>
+
+        <div class="upload-section">
+          <div class="upload-section-title">🔗 Havolalar</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">GitHub</label>
+              <input type="url" class="form-input" placeholder="https://github.com/...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Demo URL</label>
+              <input type="url" class="form-input" placeholder="https://...">
+            </div>
+          </div>
+        </div>
+
+        <div class="upload-section">
+          <div class="upload-section-title">🖼️ Screenshots</div>
+          <div class="dropzone" onclick="showNotif('📸 Fayl tanlandi (demo)', 'success')">
+            <div class="dropzone-icon">📂</div>
+            <div class="dropzone-text">Rasmlarni bu yerga tashlang yoki bosing</div>
+            <div class="dropzone-sub">PNG, JPG, WebP · Max 5MB</div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full" style="margin-top:0.5rem;" onclick="submitProject()">
+          🚀 Loyihani yuklash
+        </button>
+      </div>
+    </div>
+
+    <!-- EXPLORE DASH -->
+    <div id="dash-explore-dash" class="dash-section" style="display:none;">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Explore 🌐</h1>
+          <p class="page-sub">Barcha loyihalarni ko'ring</p>
+        </div>
+      </div>
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Qidiring...">
+      </div>
+      <div class="projects-grid" id="dashExploreProjects"></div>
+    </div>
+
+    <!-- LEADERBOARD DASH -->
+    <div id="dash-leaderboard-dash" class="dash-section" style="display:none;">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Leaderboard 🏆</h1>
+          <p class="page-sub">Eng yuqori ball to'plagan dasturchilar</p>
+        </div>
+      </div>
+      <div class="leaderboard-list" id="dashLeaderboard"></div>
+    </div>
+
+    <!-- REVIEW (mentor only) -->
+    <div id="dash-review" class="dash-section" style="display:none;">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Loyihalarni Baholash ⭐</h1>
+          <p class="page-sub">Studentlarning loyihalarini ko'rib chiqing</p>
+        </div>
+      </div>
+
+      <div id="reviewProjectCard">
+        <div class="ai-feedback" style="margin-bottom:1.25rem;">
+          <div class="ai-badge">📋 Baholanayotgan loyiha</div>
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:0.75rem;">
+            <div class="avatar avatar-teal avatar-sm">Z</div>
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">TaskFlow App</div>
+              <div style="font-size:0.75rem; color:var(--text2);">Zuhra Rahimova · 2 kun oldin yuklangan</div>
+            </div>
+          </div>
+          <p style="font-size:0.875rem; color:var(--text2); line-height:1.6;">React va Node.js bilan qurilgan vazifa boshqarish ilovasi. Foydalanuvchilar vazifalarni kategoriyalash, muddatlarini belgilash va progress'ni kuzatishi mumkin.</p>
+          <div class="project-tags" style="margin-top:0.75rem; margin-bottom:0;">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">Tailwind</span>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <h3 style="font-family:'DM Sans',sans-serif; font-weight:700; margin-bottom:1rem; font-size:1rem;">Baholash mezonlari</h3>
+
+          <div class="review-criteria">
+            <div class="criteria-item">
+              <label>💡 Idea sifati</label>
+              <div class="score-input">
+                <input type="range" min="1" max="10" value="8" oninput="updateScore('ideaScore', this.value); calcAvg()">
+                <span class="score-display" id="ideaScore">8</span>
+              </div>
+            </div>
+            <div class="criteria-item">
+              <label>🎨 Dizayn</label>
+              <div class="score-input">
+                <input type="range" min="1" max="10" value="7" oninput="updateScore('designScore', this.value); calcAvg()">
+                <span class="score-display" id="designScore">7</span>
+              </div>
+            </div>
+            <div class="criteria-item">
+              <label>⚙️ Funksionallik</label>
+              <div class="score-input">
+                <input type="range" min="1" max="10" value="9" oninput="updateScore('funcScore', this.value); calcAvg()">
+                <span class="score-display" id="funcScore">9</span>
+              </div>
+            </div>
+            <div class="criteria-item">
+              <label>✨ Innovatsiya</label>
+              <div class="score-input">
+                <input type="range" min="1" max="10" value="6" oninput="updateScore('innovScore', this.value); calcAvg()">
+                <span class="score-display" id="innovScore">6</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="average-score">
+            <span class="label">O'rtacha reyting</span>
+            <span class="value" id="avgScore">7.5 / 10</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Sharhingiz</label>
+            <textarea class="form-input" placeholder="Loyiha haqida batafsil fikr-mulohazangizni yozing..."></textarea>
+          </div>
+
+          <button class="btn btn-primary btn-full" onclick="submitReview()">
+            ✅ Baholashni yuborish
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="dash-profile" class="dash-section" style="display:none;">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Profilim 👤</h1>
+        </div>
+        <button class="btn btn-ghost btn-sm">Tahrirlash</button>
+      </div>
+
+      <div class="profile-header fade-in">
+        <div class="profile-avatar-wrap">
+          <div class="avatar avatar-purple avatar-lg" id="profileAvatar">A</div>
+          <div class="profile-avatar-edit">✏️</div>
+        </div>
+        <div class="profile-name" id="profileName">Ali Valiyev</div>
+        <div class="profile-bio" id="profileBio">
+          Full-stack developer bo'lishga intilayapman. React, Node.js va PostgreSQL bilan ishlashni yaxshi ko'raman.
+        </div>
+        <div class="profile-skills" id="profileSkills">
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">Tailwind CSS</span>
+        </div>
+        <div class="profile-stats">
+          <div class="profile-stat">
+            <span class="value" id="profileProjects">4</span>
+            <span class="label">Loyiha</span>
+          </div>
+          <div class="profile-stat">
+            <span class="value" id="profilePoints">320</span>
+            <span class="label">Ball</span>
+          </div>
+          <div class="profile-stat">
+            <span class="value">#12</span>
+            <span class="label">Rank</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem;">
+        <h3 style="font-family:'DM Sans',sans-serif; font-weight:700; margin-bottom:1rem; font-size:1rem;">Profil sozlamalari</h3>
+        <div class="form-group">
+          <label class="form-label">Bio</label>
+          <textarea class="form-input" placeholder="O'zingiz haqingizda yozing...">Full-stack developer bo'lishga intilayapman. React, Node.js va PostgreSQL bilan ishlashni yaxshi ko'raman.</textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ko'nikmalar (vergul bilan)</label>
+          <input type="text" class="form-input" value="React, Node.js, PostgreSQL, TypeScript, Tailwind CSS">
+        </div>
+        <button class="btn btn-primary" onclick="showNotif('✅ Profil yangilandi', 'success')">Saqlash</button>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+</div><!-- /dashboard -->
+
+<!-- PROJECT DETAIL MODAL -->
+<div id="projectModal" style="display:none; position:fixed; inset:0; z-index:200; overflow-y:auto; background:rgba(0,0,0,0.8); backdrop-filter:blur(4px); padding:1rem;">
+  <div style="max-width:680px; margin:0 auto; background:var(--surface); border:1px solid var(--border); border-radius:20px; overflow:hidden; position:relative;">
+    <button onclick="closeModal()" style="position:absolute; top:12px; right:12px; background:var(--surface2); border:1px solid var(--border); color:var(--text2); border-radius:8px; padding:6px 10px; cursor:pointer; font-size:0.8rem; z-index:1;">✕ Yopish</button>
+
+    <div style="height:200px; background:linear-gradient(135deg, var(--surface2), rgba(124,92,252,0.2)); display:flex; align-items:center; justify-content:center; font-size:4rem;">
+      🖥️
+    </div>
+
+    <div style="padding:1.5rem;">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+        <div>
+          <h2 style="font-family:'DM Sans',sans-serif; font-weight:800; font-size:1.4rem; margin-bottom:4px;" id="modalTitle">TaskFlow App</h2>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div class="avatar avatar-teal avatar-sm">Z</div>
+            <span style="font-size:0.8rem; color:var(--text2);" id="modalAuthor">Zuhra Rahimova</span>
+            <span class="badge badge-teal" id="modalLevel">Junior</span>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:'Space Mono',monospace; font-size:1.4rem; font-weight:700; color:var(--accent4);" id="modalRating">8.2</div>
+          <div style="font-size:0.7rem; color:var(--text2);">Reyting</div>
+        </div>
+      </div>
+
+      <div class="project-tags" id="modalTags"></div>
+
+      <p style="color:var(--text2); font-size:0.875rem; line-height:1.7; margin-bottom:1.25rem;" id="modalDesc">
+        React va Node.js bilan qurilgan vazifa boshqarish ilovasi. Foydalanuvchilar vazifalarni kategoriyalash, muddatlarini belgilash va progress'ni kuzatishi mumkin.
+      </p>
+
+      <div class="ai-feedback" style="margin-bottom:1.25rem;">
+        <div class="ai-badge">🤖 AI Feedback</div>
+        <div class="ai-feedback-item">
+          <div class="ai-icon improve">💡</div>
+          <span>README faylini qo'shing — foydalanuvchilar loyihani qanday ishlatishni bilishlari uchun.</span>
+        </div>
+        <div class="ai-feedback-item">
+          <div class="ai-icon good">✅</div>
+          <span>Komponent arxitekturasi juda yaxshi tashkil etilgan, modullarga ajratish professional darajada.</span>
+        </div>
+        <div class="ai-feedback-item">
+          <div class="ai-icon warn">⚠️</div>
+          <span>Mobile responsive dizaynni yaxshilash tavsiya etiladi — ayrim elementlar kichik ekranlarda chiqib ketmoqda.</span>
+        </div>
+        <div class="ai-feedback-item">
+          <div class="ai-icon improve">💡</div>
+          <span>Loading state va error handling qo'shing — UX sezilarli yaxshilanadi.</span>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:1.25rem;">
+        <a class="btn btn-ghost btn-sm" href="#" style="flex:1; text-align:center;">🔗 GitHub</a>
+        <a class="btn btn-accent2 btn-sm" href="#" style="flex:1; text-align:center;">▶ Demo</a>
+      </div>
+
+      <div>
+        <h3 style="font-family:'DM Sans',sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:1rem;">Kommentlar</h3>
+        <div class="comment">
+          <div class="avatar avatar-purple avatar-sm">A</div>
+          <div class="comment-body">
+            <span class="comment-author">Asilbek M.</span>
+            <span class="comment-time">2 soat oldin</span>
+            <p class="comment-text">Juda chiroyli loyiha! UI dizayni ko'zni quvontiradi. Backend arxitekturasi haqida batafsilroq ko'rgan bo'lardim.</p>
+          </div>
+        </div>
+        <div class="comment">
+          <div class="avatar avatar-orange avatar-sm">D</div>
+          <div class="comment-body">
+            <span class="comment-author">Dilnoza K.</span>
+            <span class="comment-time">5 soat oldin</span>
+            <p class="comment-text">Dark mode qo'shsangiz yanada zo'r bo'lardi! 🌙</p>
+          </div>
+        </div>
+        <div style="margin-top:1rem; display:flex; gap:8px;">
+          <input type="text" class="form-input" placeholder="Komment yozing..." style="flex:1;">
+          <button class="btn btn-primary btn-sm" onclick="addComment()">Yuborish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
